@@ -2,6 +2,9 @@ Options -Indexes
 <FilesMatch "(?i)^(\.|.*\.(ini|jtv|zip|log|lock|bak|env)$)">
     Require all denied
 </FilesMatch>
+<IfModule mod_setenvif.c>
+    SetEnvIf X-Forwarded-Proto "^https$" HTTPS=on
+</IfModule>
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteRule ^ - [E=TSJIO_REWRITE:1]
